@@ -344,7 +344,7 @@ retriever = InMemoryBM25Retriever(document_store=document_store)
 prompt_builder = ChatPromptBuilder(template=prompt_template, required_variables="*")
 llm = GoogleGenAIChatGenerator(
     api_key=Secret.from_env_var("GOOGLE_API_KEY"),
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
 )
 
 rag_pipeline = Pipeline()
@@ -559,7 +559,7 @@ search_tool = ComponentTool(component=SerperDevWebSearch())
 agent = Agent(
     chat_generator=GoogleGenAIChatGenerator(
         api_key=Secret.from_env_var("GOOGLE_API_KEY"),
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
     ),
     tools=[search_tool],
     system_prompt="You are a helpful assistant that can search the web for information.",
