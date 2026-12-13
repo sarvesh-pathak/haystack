@@ -205,7 +205,7 @@ retriever = InMemoryBM25Retriever(document_store=document_store)
 prompt_builder = ChatPromptBuilder(template=prompt_template, required_variables="*")
 llm = AnthropicChatGenerator(
     api_key=Secret.from_env_var("ANTHROPIC_API_KEY"),
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
 )
 
 rag_pipeline = Pipeline()
@@ -482,7 +482,7 @@ search_tool = ComponentTool(component=SerperDevWebSearch())
 agent = Agent(
     chat_generator=AnthropicChatGenerator(
         api_key=Secret.from_env_var("ANTHROPIC_API_KEY"),
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
     ),
     tools=[search_tool],
     system_prompt="You are a helpful assistant that can search the web for information.",
